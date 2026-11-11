@@ -6,7 +6,7 @@ typedef struct
   Vector2 posicao;
   int vida;
   Texture2D playerImg;
-} Player;
+}Player;
 
 typedef struct
 {
