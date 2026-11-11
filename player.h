@@ -1,1 +1,0 @@
-void movimento(char c, *posX, *posY);
