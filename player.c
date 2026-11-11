@@ -3,8 +3,7 @@
 
 typedef struct
 {
-  float posX;
-  float posy;
+  Vector2 posicao;
   int vida;
   Texture2D playerImg;
 } Player;
@@ -15,27 +14,25 @@ typedef struct
   int madeira;  // cristais; oq eu precisa ser coletado p ganhar - nao precisa ser madeirakkkk
 } Itens;        // trocar o nome sla oq pôr
 
-void movimento(char c, *posX, *posY)
+void movimento(char c, Vector2 *posicao)
 {
   switch (c)
   {
   case 'W':
   case 'w':
-    *posY + 1;
+    posicao->y -= 1; // Sobe (aproxima do 0)
     break;
   case 'S':
   case 's':
-    *posY - 1;
+    posicao->y += 1; // Desce (afasta do 0)
     break;
   case 'D':
   case 'd':
-    *posX - 1; // lembro do eder falando algo q o negocio era ao contrario dps confiro
+    posicao->x += 1; // Direita
     break;
   case 'A':
   case 'a':
-    *posX + 1;
+    posicao->x -= 1; // Esquerda
     break;
   }
-
-  return 0;
 }
