@@ -22,6 +22,7 @@ int main(void)
     Texture2D bruxinha = LoadTexture("bruxinha.png");
     Texture2D chao = LoadTexture("chao.png"); // acho que o chao e a parede provavelmente nem vem na main, mas to testando
     Texture2D parede = LoadTexture("parede.png");
+    Texture2D petisco = LoadTexture("petisco.png");
 
     Player gato;
     gato.energia = 35; // queria 7 ne, 7 vidas de um gato. acho q vai ter que ler do arquivo de texto
@@ -74,6 +75,9 @@ int main(void)
                     // Desenha a parede se o caractere for '#'
                     else if (jogoGatinho.mapa[i][j] == '#') {
                         DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                    } 
+                    else if(jogoGatinho.mapa[i][j] == 'C'){
+                        DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
                     }
                 }
             }
