@@ -14,6 +14,9 @@ int main(void)
 
     InitWindow(LARGURA_TELA, ALTURA_TELA, NOME_JOGO);
 
+    Jogo jogoGatinho;
+    carregarMapa("mapa.txt", &jogoGatinho);
+
     TelaAtual tela = MENU;
 
     Texture2D bruxinha = LoadTexture("bruxinha.png");
@@ -51,11 +54,38 @@ int main(void)
         switch (tela)
         {
         case MENU:
-            menu();
+            //menu();
             break;
 
         case JOGO:
 
+            for (int i = 0; i < jogoGatinho.linhas; i++) {
+                for (int j = 0; j < jogoGatinho.colunas; j++) {
+                    
+                    // Calcula a posição (X, Y) na tela baseada no tamanho do bloco
+                    // (Exemplo considerando blocos de 32 pixels multiplicados por uma escala de 2.0f ou 3.0f)
+                    float posX = j * (chao.width * 2.0f); 
+                    float posY = i * (chao.height * 2.0f);
+
+                    // Desenha o chão em todas as posições de caminho livre '.'
+                    if (jogoGatinho.mapa[i][j] == '.') {
+                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                    }
+                    // Desenha a parede se o caractere for '#'
+                    else if (jogoGatinho.mapa[i][j] == '#') {
+                        DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                    }
+                }
+            }
+
+            // 2. Desenha o gato na posição correta que veio do mapa (linhaJ e colunaJ)
+            // Convertemos a linha/coluna da matriz para pixels na tela:
+            Vector2 posicaoGatoTela = {
+                jogoGatinho.colunaJ * (chao.width * 2.0f),
+                jogoGatinho.linhaJ * (chao.height * 2.0f)
+            };
+            DrawTextureEx(gato.playerImg, posicaoGatoTela, 0.0f, 2.0f, WHITE);
+            /*
             // daqui
             DrawTextureEx(parede, (Vector2){INX, INY + chao.height * 3}, 0.0f, 3.0f, WHITE);
             DrawTextureEx(chao, gato.posicao, 0.0f, 3.0f, WHITE);
@@ -65,13 +95,15 @@ int main(void)
             DrawTextureEx(chao, (Vector2){400, 400}, 0.0f, 3.0f, WHITE);
             DrawTextureEx(bruxinha, (Vector2){400, 400}, 0.0f, 3.0f, WHITE); // esse 3.0f é a ampliação da imagem; sem ele fica muito pequeno
             // ate aqui é so teste pra ver como aparece na tela
-
+            
             painel();
-            jogando();
+            jogando();*/
             break;
+
         case GAMEOVER:
+        /*
             gameover();
-            break;
+            break;*/
         }
         // DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE); // void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);
         EndDrawing();
