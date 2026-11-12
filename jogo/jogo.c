@@ -11,6 +11,7 @@
 #define HISTORIA "Ao cairem da vassoura, o gato e a bruxa se separaram. Ajude o gato a reencontrar sua dona.\nColete madeiras para reconstruir a vassoura e colete petiscos para se manter vivo!\n"
 #define OVER "Você perdeu!"
 #define FINAL "Talvez algum dia o gatinho encontre sua dona. Não foi dessa vez."
+#define VOLTA "Aperte Q para voltar ao INICIO"
 
 void menu(void)
 {
@@ -28,9 +29,12 @@ void jogando()
 
 void gameover(void){
   DrawText(OVER, LARGURA_TELA / 2 - MeasureText(OVER, 50) / 2, ALTURA_TELA / 2, 50, YELLOW);
-  DrawText(FINAL, LARGURA_TELA / 2 - MeasureText(FINAL, 20) / 2, ALTURA_TELA / 2 + 70, 20, WHITE);
+  DrawText(FINAL, LARGURA_TELA / 2 - MeasureText(FINAL, 20) / 2, ALTURA_TELA / 2 + 70, 20, YELLOW);
+  DrawText(VOLTA, LARGURA_TELA / 2 - MeasureText(FINAL, 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE);
   return;
 }
+
+//tem q fzr a de vitoria tambem
 
 void painel(){ //depois eu ajusto a posição; tudo depende do mapa
 DrawText("ENERGIA: ", LARGURA_TELA / 2 - MeasureText("ENERGIA: ", 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE);

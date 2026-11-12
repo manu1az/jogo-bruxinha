@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include "player.h"
 #include "raylib.h"
-
+//PERGUNTAS
+// precisa ter uma tela diferente para desistecia vs perdeu
 
 // usar DrawTextureEx pra desenhar (incluindo chao e parede) e colocar a ampliação como 3.0f (aumentar 3x a imagem)
 //se precisar ver o tamanho do mapa e etc, considerar que a largura de cada bloco é chao.width*3 (pq foi ampliada 3x)
