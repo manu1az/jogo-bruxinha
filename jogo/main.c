@@ -32,6 +32,8 @@ int main(void)
             break;
         case JOGO:
             // movimentação -- esperar o mapa para analisar
+            if (IsKeyPressed(KEY_Q)) // desistencia
+                tela = GAMEOVER;
             break;
         case GAMEOVER:
             if (IsKeyPressed(KEY_Q))
@@ -41,9 +43,10 @@ int main(void)
 
         BeginDrawing();
         ClearBackground(DARKPURPLE); // RAYWHITE tambem é bonito
+
         Texture2D bruxinha = LoadTexture("bruxinha.png");
-        Texture2D madeira = LoadTexture("madeira.png");
-        Texture2D petisco = LoadTexture("petisco.png");
+        Texture2D chao = LoadTexture("testeChao.png"); // acho que o chao e a parede provavelmente nem vem na main, mas to testando
+
         Player gato;
         gato.energia = 35; // queria 7 ne, 7 vidas de um gato. acho q vai ter que ler do arquivo de texto
         gato.posicao.x = INX;
@@ -57,10 +60,12 @@ int main(void)
             break;
 
         case JOGO:
+            DrawTextureEx(chao, gato.posicao, 0.0f, 3.0f, WHITE);
+            int x = gato.posicao.x + chao.width*3; //3  vezes maior por causa do 3.0f da imagem desenhada
+            DrawTextureEx(chao, (Vector2){x, gato.posicao.y}, 0.0f, 3.0f, WHITE);
             DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE);
-            DrawTextureEx(bruxinha, (Vector2){400, 400}, 0.0f, 3.0f, WHITE);
-            DrawTextureEx(petisco, (Vector2){400, 500}, 0.0f, 3.0f, WHITE); // so pra testar
-            DrawTextureEx(madeira, (Vector2){400, 600}, 0.0f, 3.0f, WHITE); // so pra estar
+            DrawTextureEx(bruxinha, (Vector2){400, 400}, 0.0f, 3.0f, WHITE); // esse 3.0f é a ampliação da imagem; sem ele fica muito pequeno
+            painel();
             jogando();
             break;
         case GAMEOVER:
@@ -73,6 +78,7 @@ int main(void)
         EndDrawing();
     }
 
+    //UnloadTexture(gato.playerImg); //tem q fazer isso p todos eu acho mas n sei exatamente onde
     CloseWindow(); // fecha a janela
     return 0;
 }

@@ -4,6 +4,7 @@
 
 void movimento(char c, Vector2 *posicao)
 {
+  
   switch (c) // depois do mapa eu adapto, acho que o mapa é feito com uma matriz ? e daí eu teria que mover pras casas da matriz ou algo assim
   {
   case 'W':
