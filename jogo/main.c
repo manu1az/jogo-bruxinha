@@ -20,11 +20,10 @@ int main(void)
     while (!WindowShouldClose()) // loop principal
     {
         BeginDrawing();
-        ClearBackground(VIOLET);                       
-        DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE); // void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);
-        menu();
-        //DrawText("Cade o meu gatinho?", 20, 20, 20, BLACK); // teste
-        //DrawText(TECLAS, LARGURA_TELA - MeasureText(TECLAS, 20) - 4, ALTURA_TELA - 30, 20, BLACK);
+        ClearBackground(DARKPURPLE);                       
+        //DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE); // void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);
+        //menu();
+        gameover();
         EndDrawing();
     }
 

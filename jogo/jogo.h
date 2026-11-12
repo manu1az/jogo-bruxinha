@@ -42,6 +42,7 @@ int mostrarFimDeJogo(Jogo *j, int resultado);
 
 void menu();
 void jogando(void);
+void gameover(void);
 
 typedef struct
 {
