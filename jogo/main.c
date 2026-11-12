@@ -23,6 +23,8 @@ int main(void)
     Texture2D chao = LoadTexture("chao.png"); // acho que o chao e a parede provavelmente nem vem na main, mas to testando
     Texture2D parede = LoadTexture("parede.png");
     Texture2D petisco = LoadTexture("petisco.png");
+    Texture2D saida = LoadTexture("saida.png");
+    Texture2D madeira = LoadTexture("madeira.png");
 
     Player gato;
     gato.energia = 35; // queria 7 ne, 7 vidas de um gato. acho q vai ter que ler do arquivo de texto
@@ -55,29 +57,44 @@ int main(void)
         switch (tela)
         {
         case MENU:
-            //menu();
+            menu();
             break;
 
         case JOGO:
 
-            for (int i = 0; i < jogoGatinho.linhas; i++) {
-                for (int j = 0; j < jogoGatinho.colunas; j++) {
-                    
+            for (int i = 0; i < jogoGatinho.linhas; i++)
+            {
+                for (int j = 0; j < jogoGatinho.colunas; j++)
+                {
+
                     // Calcula a posição (X, Y) na tela baseada no tamanho do bloco
                     // (Exemplo considerando blocos de 32 pixels multiplicados por uma escala de 2.0f ou 3.0f)
-                    float posX = j * (chao.width * 2.0f); 
+                    float posX = j * (chao.width * 2.0f);
                     float posY = i * (chao.height * 2.0f);
 
                     // Desenha o chão em todas as posições de caminho livre '.'
-                    if (jogoGatinho.mapa[i][j] == '.') {
-                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                    if (jogoGatinho.mapa[i][j] == '.')
+                    {
+                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE); // ver se é viável depois fazer uma troca com o srand de gerar o chao1 ou o chao2 depedendo se o n for par ou ímpar p n ficar tao repetitivo, ou cpa q deixar o chao diferente p fase diferentes
                     }
                     // Desenha a parede se o caractere for '#'
-                    else if (jogoGatinho.mapa[i][j] == '#') {
+                    else if (jogoGatinho.mapa[i][j] == '#')
+                    {
                         DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                    } 
-                    else if(jogoGatinho.mapa[i][j] == 'C'){
+                    }
+                    else if (jogoGatinho.mapa[i][j] == 'R')
+                    {
+                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
                         DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                    }
+                    else if (jogoGatinho.mapa[i][j] == 'S')
+                    {
+                        DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                    }
+                    else if (jogoGatinho.mapa[i][j] == 'C')
+                    {
+                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                        DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
                     }
                 }
             }
@@ -86,8 +103,7 @@ int main(void)
             // Convertemos a linha/coluna da matriz para pixels na tela:
             Vector2 posicaoGatoTela = {
                 jogoGatinho.colunaJ * (chao.width * 2.0f),
-                jogoGatinho.linhaJ * (chao.height * 2.0f)
-            };
+                jogoGatinho.linhaJ * (chao.height * 2.0f)};
             DrawTextureEx(gato.playerImg, posicaoGatoTela, 0.0f, 2.0f, WHITE);
             /*
             // daqui
@@ -99,15 +115,14 @@ int main(void)
             DrawTextureEx(chao, (Vector2){400, 400}, 0.0f, 3.0f, WHITE);
             DrawTextureEx(bruxinha, (Vector2){400, 400}, 0.0f, 3.0f, WHITE); // esse 3.0f é a ampliação da imagem; sem ele fica muito pequeno
             // ate aqui é so teste pra ver como aparece na tela
-            
+            */
             painel();
-            jogando();*/
+            jogando();
             break;
 
         case GAMEOVER:
-        /*
             gameover();
-            break;*/
+            break;
         }
         // DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE); // void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);
         EndDrawing();
