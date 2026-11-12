@@ -1,3 +1,7 @@
+#include <stdio.h>
+#include "player.h"
+#include "raylib.h"
+
 #ifndef JOGO_H
 #define JOGO_H
 #define MAX_LINHAS 20
@@ -9,19 +13,20 @@
 #define VITORIA 1
 #define DERROTA 2
 #define DESISTENCIA 3
-typedef struct {
+typedef struct
+{
     char mapa[MAX_LINHAS][MAX_COLUNAS];
     int linhas, colunas; /* dimensoes lidas do arquivo */
     int linhaJ, colunaJ; /* posicao atual do jogador */
-    int energia; /* energia inicial vem do arquivo */
-    int minimoCristais; /* lido do arquivo */
+    int energia;         /* energia inicial vem do arquivo */
+    int minimoCristais;  /* lido do arquivo */
     int cristais, turnos;
     char mensagem[TAM_MSG]; /* ultima mensagem mostrada na tela */
 } Jogo;
 
 /* mapa.c */
 int carregarMapa(const char *nomeArquivo, Jogo *j); /* 1 = ok, 0 = erro */
-int telaCabe(Jogo *j); /* ncurses: 1 se mapa + painel cabem */
+int telaCabe(Jogo *j);                              /* ncurses: 1 se mapa + painel cabem */
 void desenharJogo(Jogo *j);
 int movimentoValido(Jogo *j, int comando);
 
@@ -33,9 +38,15 @@ void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
 int chegouNaSaida(Jogo *j);
 int mostrarFimDeJogo(Jogo *j, int resultado);
 
-//nao entendi nada, mas vou fazer alguma coisa
+// nao entendi nada, mas vou fazer alguma coisa
 
-void menu(void);
+void menu();
+void jogando(void);
 
+typedef struct
+{
+    int petiscos; // recuperacao
+    int madeira;  // cristais; oq eu precisa ser coletado p ganhar - nao precisa ser madeirakkkk
+} Itens;          // trocar o nome sla oq pôr
 
 #endif

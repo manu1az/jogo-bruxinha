@@ -1,22 +1,10 @@
 #include <stdio.h>
 #include "raylib.h"
 
-typedef struct
-{
-  Vector2 posicao;
-  int vida;
-  Texture2D playerImg;
-}Player;
-
-typedef struct
-{
-  int petiscos; // recuperacao
-  int madeira;  // cristais; oq eu precisa ser coletado p ganhar - nao precisa ser madeirakkkk
-} Itens;        // trocar o nome sla oq pôr
 
 void movimento(char c, Vector2 *posicao)
 {
-  switch (c)
+  switch (c) // depois do mapa eu adapto, acho que o mapa é feito com uma matriz ? e daí eu teria que mover pras casas da matriz ou algo assim
   {
   case 'W':
   case 'w':

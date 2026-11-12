@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "raylib.h"
 
-typedef struct
+typedef struct bbb
 {
   Vector2 posicao;
   int vida;
