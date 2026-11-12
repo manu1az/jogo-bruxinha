@@ -38,10 +38,10 @@ void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
 int chegouNaSaida(Jogo *j);
 int mostrarFimDeJogo(Jogo *j, int resultado);
 
-// nao entendi nada, mas vou fazer alguma coisa
+// provavelmente vou repetir algo, mas nao consigo seguir o raciocinio ja pronto do sor ent vou criar eu mesma
 
 void menu();
-void jogando(void);
+void jogando();
 void gameover(void);
 
 typedef struct
@@ -49,5 +49,6 @@ typedef struct
     int petiscos; // recuperacao
     int madeira;  // cristais; oq eu precisa ser coletado p ganhar - nao precisa ser madeirakkkk
 } Itens;          // trocar o nome sla oq pôr
+
 
 #endif

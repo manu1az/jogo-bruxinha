@@ -6,7 +6,7 @@
 #define FRASE "Cade o meu gatinho?"
 #define LARGURA_TELA GetScreenWidth()
 #define ALTURA_TELA GetScreenHeight()
-#define TECLAS "Pressione W, A, S, D para se mover"
+#define TECLAS "Pressione W, A, S, D para se mover.\nQ: desistir"
 #define INICIAR "Pressione ENTER para iniciar o jogo"
 #define HISTORIA "Ao cairem da vassoura, o gato e a bruxa se separaram. Ajude o gato a reencontrar sua dona.\nColete madeiras para reconstruir a vassoura e colete petiscos para se manter vivo!\n"
 #define OVER "Você perdeu!"
@@ -18,14 +18,12 @@ void menu(void)
   DrawText(NOME_JOGO, LARGURA_TELA / 2 - MeasureText(NOME_JOGO, 50) / 2, ALTURA_TELA / 2, 50, YELLOW);
   DrawText(INICIAR, LARGURA_TELA /2 - MeasureText(INICIAR, 20) / 2, 30, 20, WHITE);
   DrawText(HISTORIA, LARGURA_TELA / 2 - MeasureText(HISTORIA, 20) /2, ALTURA_TELA/2 + 80, 20, WHITE);
-
   return;
 }
 
-void jogando(void)
+void jogando()
 {
-
-  return;
+  DrawText(TECLAS, 20, 30, 20, WHITE);
 }
 
 void gameover(void){

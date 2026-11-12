@@ -4,7 +4,7 @@
 typedef struct bbb
 {
   Vector2 posicao;
-  int vida;
+  int energia;
   Texture2D playerImg;
 }Player;
 
