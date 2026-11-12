@@ -37,7 +37,7 @@ void gameover(void){
 //tem q fzr a de vitoria tambem
 
 void painel(){ //depois eu ajusto a posição; tudo depende do mapa
-DrawText("ENERGIA: ", LARGURA_TELA / 2 - MeasureText("ENERGIA: ", 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE);
+DrawText("PETISCOS: ", LARGURA_TELA / 2 - MeasureText("ENERGIA: ", 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE); //energia
 DrawText("MADEIRAS: ", LARGURA_TELA / 2 - MeasureText("CRISTAIS: ", 20) / 2, ALTURA_TELA / 2 + 130, 20, WHITE); //cristais
 DrawText("TURNOS: ", LARGURA_TELA / 2 - MeasureText("TURNOS: ", 20) / 2, ALTURA_TELA / 2 + 160, 20, WHITE);
   return;

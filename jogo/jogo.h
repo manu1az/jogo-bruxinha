@@ -37,7 +37,7 @@ void moverJogador(int *linha, int *coluna, int comando);
 
 /* eventos.c */
 void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
-int chegouNaSaida(Jogo *j); // se a posição do gato coincidir com a posição fixada da bruxa em cada nível? 
+int chegouNaSaida(Jogo *j);  // se a posição do gato coincidir com a posição fixada da bruxa em cada nível?
 int mostrarFimDeJogo(Jogo *j, int resultado);
 
 // provavelmente vou repetir algo, mas nao consigo seguir o raciocinio ja pronto do sor ent vou criar eu mesma
@@ -52,8 +52,14 @@ typedef struct
     int madeira;  // cristais; oq eu precisa ser coletado p ganhar - nao precisa ser madeirakkkk
 } Itens;          // trocar o nome sla oq pôr
 
-
 void painel();
 void desenhaMapa();
+
+typedef enum
+{
+    MENU,
+    JOGO,
+    GAMEOVER
+} TelaAtual;
 
 #endif
