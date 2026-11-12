@@ -33,4 +33,9 @@ void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
 int chegouNaSaida(Jogo *j);
 int mostrarFimDeJogo(Jogo *j, int resultado);
 
+//nao entendi nada, mas vou fazer alguma coisa
+
+void menu(void);
+
+
 #endif
