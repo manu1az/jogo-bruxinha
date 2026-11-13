@@ -1,27 +1,54 @@
 #include <stdio.h>
 #include "raylib.h"
+#include "jogo.h"
 
-
-void movimento(char c, Vector2 *posicao)
+void movimento(Jogo *j, char c)
 {
-  
-  switch (c) // depois do mapa eu adapto, acho que o mapa é feito com uma matriz ? e daí eu teria que mover pras casas da matriz ou algo assim
+  if (movimentoValido(j, c) == 1)
   {
-  case 'W':
-  case 'w':
-    posicao->y -= 1; // Sobe (aproxima do 0)
-    break;
-  case 'S':
-  case 's':
-    posicao->y += 1; // Desce (afasta do 0)
-    break;
-  case 'D':
-  case 'd':
-    posicao->x += 1; // Direita
-    break;
-  case 'A':
-  case 'a':
-    posicao->x -= 1; // Esquerda
-    break;
+    if (c == 'W')
+      j->linhaJ--;
+    else if (c == 'A')
+      j->colunaJ--;
+    else if (c == 'S')
+      j->linhaJ++;
+    else if (c == 'D')
+      j->colunaJ++;
+
+    j->energia--;
+    j->turnos++;
   }
+}
+
+int movimentoValido(Jogo *jogo, char c) // valida se nao bateu contra parede
+{
+  int linhaProx = jogo->linhaJ;
+  int colunaProx = jogo->colunaJ;
+
+  if (c == 'W')
+    linhaProx--;
+  else if (c == 'A')
+    colunaProx--;
+  else if (c == 'S')
+    linhaProx++;
+  else if (c == 'D')
+    colunaProx++;
+
+
+  if (jogo->mapa[linhaProx][colunaProx] == '#')
+    return 0;
+
+  return 1;
+}
+
+void movTecla(Jogo *jogo)
+{
+  if (IsKeyPressed(KEY_W))
+    movimento(jogo, 'W');
+  else if (IsKeyPressed(KEY_A))
+    movimento(jogo, 'A');
+  else if (IsKeyPressed(KEY_S))
+    movimento(jogo, 'S');
+  else if (IsKeyPressed(KEY_D))
+    movimento(jogo, 'D');
 }

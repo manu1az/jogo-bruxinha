@@ -15,10 +15,12 @@ int main(void)
     InitWindow(LARGURA_TELA, ALTURA_TELA, NOME_JOGO);
 
     Jogo jogoGatinho;
+ 
     carregarMapa("mapa.txt", &jogoGatinho);
 
     TelaAtual tela = MENU;
 
+    Texture2D gatinhoImg = LoadTexture("gato.png");
     Texture2D bruxinha = LoadTexture("bruxinha.png");
     Texture2D chao = LoadTexture("chao.png"); // acho que o chao e a parede provavelmente nem vem na main, mas to testando
     Texture2D parede = LoadTexture("parede.png");
@@ -26,11 +28,6 @@ int main(void)
     Texture2D saida = LoadTexture("saida.png");
     Texture2D madeira = LoadTexture("madeira.png");
 
-    Player gato;
-    gato.energia = 35; // queria 7 ne, 7 vidas de um gato. acho q vai ter que ler do arquivo de texto
-    gato.posicao.x = INX;
-    gato.posicao.y = INY;
-    gato.playerImg = LoadTexture("gato.png");
 
     while (!WindowShouldClose()) // loop principal
     {
@@ -41,10 +38,12 @@ int main(void)
                 tela = JOGO;
             break;
         case JOGO:
-            // movimentação -- esperar o mapa para analisar
+            movTecla(&jogoGatinho);
             if (IsKeyPressed(KEY_Q)) // desistencia
                 tela = GAMEOVER;
             break;
+            //falta a funcao p ver se chegou ao bloco de algum item
+
         case GAMEOVER:
             if (IsKeyPressed(KEY_Q))
                 tela = MENU;
@@ -61,7 +60,7 @@ int main(void)
             break;
 
         case JOGO:
-
+/*
             for (int i = 0; i < jogoGatinho.linhas; i++)
             {
                 for (int j = 0; j < jogoGatinho.colunas; j++)
@@ -97,14 +96,14 @@ int main(void)
                         DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
                     }
                 }
-            }
-
+            }*/
+            desenhaMapa(&jogoGatinho, parede, petisco, saida, madeira, chao);
             // 2. Desenha o gato na posição correta que veio do mapa (linhaJ e colunaJ)
             // Convertemos a linha/coluna da matriz para pixels na tela:
             Vector2 posicaoGatoTela = {
                 jogoGatinho.colunaJ * (chao.width * 2.0f),
                 jogoGatinho.linhaJ * (chao.height * 2.0f)};
-            DrawTextureEx(gato.playerImg, posicaoGatoTela, 0.0f, 2.0f, WHITE);
+            DrawTextureEx(gatinhoImg, posicaoGatoTela, 0.0f, 2.0f, WHITE);
             /*
             // daqui
             DrawTextureEx(parede, (Vector2){INX, INY + chao.height * 3}, 0.0f, 3.0f, WHITE);
@@ -129,9 +128,11 @@ int main(void)
     }
 
     UnloadTexture(chao);
-    UnloadTexture(gato.playerImg);
+    UnloadTexture(gatinhoImg);
     UnloadTexture(bruxinha);
     UnloadTexture(parede);
+    UnloadTexture(saida);
+    UnloadTexture(petisco);
 
     CloseWindow(); // fecha a janela
     return 0;

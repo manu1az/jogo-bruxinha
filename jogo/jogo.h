@@ -29,11 +29,11 @@ typedef struct
 /* mapa.c */
 int carregarMapa(const char *nomeArquivo, Jogo *j); /* 1 = ok, 0 = erro */
 int telaCabe(Jogo *j);                              /* ncurses: 1 se mapa + painel cabem */
-void desenharJogo(Jogo *j);
-int movimentoValido(Jogo *j, int comando);
+//void desenharJogo(Jogo *j);
+//int movimentoValido(Jogo *j, int comando); ta la ebaixo o q eu usei
 
 /* jogador.c */
-void moverJogador(int *linha, int *coluna, int comando);
+//void moverJogador(int *linha, int *coluna, int comando); //usei movimento() em vez dessa
 
 /* eventos.c */
 void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
@@ -53,7 +53,7 @@ typedef struct
 } Itens;          // trocar o nome sla oq pôr
 
 void painel();
-void desenhaMapa();
+
 
 typedef enum
 {
@@ -61,5 +61,13 @@ typedef enum
     JOGO,
     GAMEOVER
 } TelaAtual;
+
+
+void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao);
+
+
+void movimento(Jogo *j, char c);
+void movTecla(Jogo *jogo);
+int movimentoValido(Jogo *jogo, char c);
 
 #endif
