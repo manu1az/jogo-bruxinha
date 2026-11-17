@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-#include "player.h"
 #include "raylib.h"
 #include "jogo.h"
 
@@ -87,7 +86,7 @@ int carregarMapa(const char *nomeArquivo, Jogo *j)
   return 1;
 }
 
-void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao)
+void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha)
 {
   for (int i = 0; i < jogo->linhas; i++)
   {
@@ -117,17 +116,21 @@ void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D said
       else if (jogo->mapa[i][j] == 'S')
       {
         DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(bruxinha, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
       }
       else if (jogo->mapa[i][j] == 'C')
       {
         DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
         DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
       }
+      else if (jogo->mapa[i][j] == 'A')
+      {
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(armadilha, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+      }
     }
   }
 }
-
-
 
 void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
 int chegouNaSaida(Jogo *j);  // se a posição do gato coincidir com a posição fixada da bruxa em cada nível?

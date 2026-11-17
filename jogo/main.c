@@ -1,5 +1,4 @@
 #include "raylib.h"
-#include "player.h"
 #include "jogo.h"
 
 #define NOME_JOGO "Jogo da Bruxinha"
@@ -15,7 +14,9 @@ int main(void)
     InitWindow(LARGURA_TELA, ALTURA_TELA, NOME_JOGO);
 
     Jogo jogoGatinho;
- 
+    jogoGatinho.turnos = 0;
+    jogoGatinho.cristais = 0;
+
     carregarMapa("mapa.txt", &jogoGatinho);
 
     TelaAtual tela = MENU;
@@ -27,27 +28,41 @@ int main(void)
     Texture2D petisco = LoadTexture("petisco.png");
     Texture2D saida = LoadTexture("saida.png");
     Texture2D madeira = LoadTexture("madeira.png");
-
+      Texture2D armadilha = LoadTexture("armadilha.png");
 
     while (!WindowShouldClose()) // loop principal
     {
         switch (tela)
         {
         case MENU:
-            if (IsKeyPressed(KEY_ENTER))
+            if (IsKeyPressed(KEY_ENTER)){
+                carregarMapa("mapa.txt", &jogoGatinho);
+                reiniciar(&jogoGatinho);
                 tela = JOGO;
+            }
             break;
         case JOGO:
             movTecla(&jogoGatinho);
+            fimJogo(&jogoGatinho, &tela);
             if (IsKeyPressed(KEY_Q)) // desistencia
-                tela = GAMEOVER;
+                tela = DESISTENCIA;
             break;
-            //falta a funcao p ver se chegou ao bloco de algum item
+            // falta a funcao p ver se chegou ao bloco de algum item
 
         case GAMEOVER:
-            if (IsKeyPressed(KEY_Q))
+            if (IsKeyPressed(KEY_R))
                 tela = MENU;
             break;
+
+        case VITORIA:
+            if (IsKeyPressed(KEY_R))
+                tela = MENU;
+            break;
+
+        case DESISTENCIA:
+            if (IsKeyPressed(KEY_R))
+                tela = MENU;
+            break;        
         }
 
         BeginDrawing();
@@ -60,44 +75,44 @@ int main(void)
             break;
 
         case JOGO:
-/*
-            for (int i = 0; i < jogoGatinho.linhas; i++)
-            {
-                for (int j = 0; j < jogoGatinho.colunas; j++)
-                {
+            /*
+                        for (int i = 0; i < jogoGatinho.linhas; i++)
+                        {
+                            for (int j = 0; j < jogoGatinho.colunas; j++)
+                            {
 
-                    // Calcula a posição (X, Y) na tela baseada no tamanho do bloco
-                    // (Exemplo considerando blocos de 32 pixels multiplicados por uma escala de 2.0f ou 3.0f)
-                    float posX = j * (chao.width * 2.0f);
-                    float posY = i * (chao.height * 2.0f);
+                                // Calcula a posição (X, Y) na tela baseada no tamanho do bloco
+                                // (Exemplo considerando blocos de 32 pixels multiplicados por uma escala de 2.0f ou 3.0f)
+                                float posX = j * (chao.width * 2.0f);
+                                float posY = i * (chao.height * 2.0f);
 
-                    // Desenha o chão em todas as posições de caminho livre '.'
-                    if (jogoGatinho.mapa[i][j] == '.')
-                    {
-                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE); // ver se é viável depois fazer uma troca com o srand de gerar o chao1 ou o chao2 depedendo se o n for par ou ímpar p n ficar tao repetitivo, ou cpa q deixar o chao diferente p fase diferentes
-                    }
-                    // Desenha a parede se o caractere for '#'
-                    else if (jogoGatinho.mapa[i][j] == '#')
-                    {
-                        DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                    }
-                    else if (jogoGatinho.mapa[i][j] == 'R')
-                    {
-                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                        DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                    }
-                    else if (jogoGatinho.mapa[i][j] == 'S')
-                    {
-                        DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                    }
-                    else if (jogoGatinho.mapa[i][j] == 'C')
-                    {
-                        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                        DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                    }
-                }
-            }*/
-            desenhaMapa(&jogoGatinho, parede, petisco, saida, madeira, chao);
+                                // Desenha o chão em todas as posições de caminho livre '.'
+                                if (jogoGatinho.mapa[i][j] == '.')
+                                {
+                                    DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE); // ver se é viável depois fazer uma troca com o srand de gerar o chao1 ou o chao2 depedendo se o n for par ou ímpar p n ficar tao repetitivo, ou cpa q deixar o chao diferente p fase diferentes
+                                }
+                                // Desenha a parede se o caractere for '#'
+                                else if (jogoGatinho.mapa[i][j] == '#')
+                                {
+                                    DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                                }
+                                else if (jogoGatinho.mapa[i][j] == 'R')
+                                {
+                                    DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                                    DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                                }
+                                else if (jogoGatinho.mapa[i][j] == 'S')
+                                {
+                                    DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                                }
+                                else if (jogoGatinho.mapa[i][j] == 'C')
+                                {
+                                    DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                                    DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+                                }
+                            }
+                        }*/
+            desenhaMapa(&jogoGatinho, parede, petisco, saida, madeira, chao, bruxinha, armadilha);
             // 2. Desenha o gato na posição correta que veio do mapa (linhaJ e colunaJ)
             // Convertemos a linha/coluna da matriz para pixels na tela:
             Vector2 posicaoGatoTela = {
@@ -115,13 +130,21 @@ int main(void)
             DrawTextureEx(bruxinha, (Vector2){400, 400}, 0.0f, 3.0f, WHITE); // esse 3.0f é a ampliação da imagem; sem ele fica muito pequeno
             // ate aqui é so teste pra ver como aparece na tela
             */
-            painel();
             jogando();
+            desenhaAspectos(&jogoGatinho);
             break;
 
         case GAMEOVER:
             gameover();
             break;
+
+        case VITORIA:
+                vitoria();
+            break;
+
+        case DESISTENCIA:
+            desistencia();
+            break;   
         }
         // DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE); // void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);
         EndDrawing();
@@ -133,6 +156,7 @@ int main(void)
     UnloadTexture(parede);
     UnloadTexture(saida);
     UnloadTexture(petisco);
+    UnloadTexture(armadilha);
 
     CloseWindow(); // fecha a janela
     return 0;

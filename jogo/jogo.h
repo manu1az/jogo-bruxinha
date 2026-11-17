@@ -1,7 +1,5 @@
 // aqui tem função de TODOS os casos, em vez de ter vários "player.h", "jogo.h". depois eu copio e colo todos os h aqui
-
 #include <stdio.h>
-#include "player.h"
 #include "raylib.h"
 
 #ifndef JOGO_H
@@ -11,10 +9,11 @@
 #define TAM_MSG 80
 
 /* resultado da partida */
+/*
 #define EM_ANDAMENTO 0
 #define VITORIA 1
 #define DERROTA 2
-#define DESISTENCIA 3
+#define DESISTENCIA 3*/
 typedef struct
 {
     char mapa[MAX_LINHAS][MAX_COLUNAS];
@@ -45,6 +44,10 @@ int mostrarFimDeJogo(Jogo *j, int resultado);
 void menu();
 void jogando();
 void gameover(void);
+void desenhaAspectos(Jogo *j);
+void vitoria();
+void desistencia();
+
 
 typedef struct
 {
@@ -59,15 +62,22 @@ typedef enum
 {
     MENU,
     JOGO,
-    GAMEOVER
+    GAMEOVER,
+    VITORIA,
+    DESISTENCIA
 } TelaAtual;
 
 
-void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao);
+void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha);
 
 
 void movimento(Jogo *j, char c);
 void movTecla(Jogo *jogo);
 int movimentoValido(Jogo *jogo, char c);
+void interacao(Jogo *j, char c);
+
+//eventos.c
+void fimJogo(Jogo *j, TelaAtual *tela);
+void reiniciar(Jogo *j);
 
 #endif
