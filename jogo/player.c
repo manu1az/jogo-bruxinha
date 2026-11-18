@@ -39,7 +39,9 @@ int movimentoValido(Jogo *jogo, char c) // valida se nao bateu contra parede
     colunaProx++;
 
   if (jogo->mapa[linhaProx][colunaProx] == '#')
+  {
     return 0;
+  }
 
   return 1;
 }
@@ -89,6 +91,10 @@ void interacao(Jogo *jogo, char c) // valida se nao bateu contra parede
   {
     jogo->cristais++;
     jogo->mapa[linhaProx][colunaProx] = '.';
+  }
+
+  if (jogo->mapa[linhaProx][colunaProx] == 'E')
+  {
   }
 
   return;

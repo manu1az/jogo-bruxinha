@@ -14,6 +14,5 @@ void fimJogo(Jogo *j, TelaAtual *tela){
   }
   return;
 }
-
-
 // falta do EVENTO q sla oq vai ser
+

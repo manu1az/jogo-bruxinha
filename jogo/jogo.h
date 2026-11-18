@@ -8,6 +8,18 @@
 #define MAX_COLUNAS 40
 #define TAM_MSG 80
 
+#define LARGURA_TELA GetScreenWidth()
+#define ALTURA_TELA GetScreenHeight()
+
+/*
+typedef struct {
+    int r;
+    int g;
+    int b;
+} Cor;
+
+Cores[2] =  
+*/
 /* resultado da partida */
 /*
 #define EM_ANDAMENTO 0
@@ -81,3 +93,6 @@ void fimJogo(Jogo *j, TelaAtual *tela);
 void reiniciar(Jogo *j);
 
 #endif
+
+
+

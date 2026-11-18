@@ -4,8 +4,6 @@
 
 #define NOME_JOGO "Jogo da Bruxinha"
 #define FRASE "Cade o meu gatinho?"
-#define LARGURA_TELA GetScreenWidth()
-#define ALTURA_TELA GetScreenHeight()
 #define TECLAS "Pressione W, A, S, D para se mover.\nQ: desistir"
 #define INICIAR "Pressione ENTER para iniciar o jogo"
 #define HISTORIA "Ao cairem da vassoura, o gato e a bruxa se separaram. Ajude o gato a reencontrar sua dona.\nColete madeiras para reconstruir a vassoura e colete petiscos para se manter vivo!\n"
@@ -16,8 +14,7 @@
 #define TEXT_VIT "Você conseguiu levar o gatinho de volta à bruxinha, sua dona, e coletou madeiras o suficiente para reconstruir a vassoura. Eles poderão voltar para casa juntos agora."
 #define DES "Você desistiu!"
 #define TEXT_DES "Vai mesmo deixar de ajudar o gatinho?"
-//funcoes de tela e menus
-
+// funcoes de tela e menus
 
 void menu(void)
 {
@@ -58,8 +55,6 @@ void desistencia(void)
   return;
 }
 
-
-
 /*
 void painel()
 {                                                                                                                 // depois eu ajusto a posição; tudo depende do mapa
@@ -72,14 +67,14 @@ void painel()
 void desenhaAspectos(Jogo *j)
 {
 
-  DrawText(TextFormat("ENERGIA: %d", j->energia), LARGURA_TELA / 2 - MeasureText("ENERGIA: ", 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE); // energia
-  DrawText(TextFormat("MADEIRA:: %d/%d", j->cristais, j->minimoCristais), LARGURA_TELA / 2 - MeasureText("CRISTAIS: ", 20) / 2, ALTURA_TELA / 2 + 130, 20, WHITE);                        // cristais
+  DrawText(TextFormat("ENERGIA: %d", j->energia), LARGURA_TELA / 2 - MeasureText("ENERGIA: ", 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE);                          // energia
+  DrawText(TextFormat("MADEIRA:: %d/%d", j->cristais, j->minimoCristais), LARGURA_TELA / 2 - MeasureText("CRISTAIS: ", 20) / 2, ALTURA_TELA / 2 + 130, 20, WHITE); // cristais
   DrawText(TextFormat("TURNOS: %d", j->turnos), LARGURA_TELA / 2 - MeasureText("TURNOS: ", 20) / 2, ALTURA_TELA / 2 + 160, 20, WHITE);
-return;
+  return;
 }
 
-
-void reiniciar(Jogo *j){
+void reiniciar(Jogo *j)
+{
   j->cristais = 0;
   j->turnos = 0;
   j->mensagem[0] = '\0';
