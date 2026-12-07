@@ -2,8 +2,8 @@
 #include "jogo.h"
 
 #define NOME_JOGO "Jogo da Bruxinha"
-#define LARGURA_TELA GetScreenWidth()
-#define ALTURA_TELA GetScreenHeight()
+#define LARGURA_TELA 1535
+#define ALTURA_TELA 800
 #define TECLAS "Pressione W, A, S, D para se mover"
 #define INX 200
 #define INY 200
@@ -13,11 +13,9 @@ int main(void)
 
     InitWindow(LARGURA_TELA, ALTURA_TELA, NOME_JOGO);
 
-    Jogo jogoGatinho;
+    Jogo jogoGatinho = {0};
     jogoGatinho.turnos = 0;
     jogoGatinho.cristais = 0;
-
-    carregarMapa("mapa.txt", &jogoGatinho);
 
     TelaAtual tela = MENU;
 
@@ -35,14 +33,18 @@ int main(void)
         switch (tela)
         {
         case MENU:
-            if (IsKeyPressed(KEY_ENTER)){
-                carregarMapa("mapa.txt", &jogoGatinho);
-                reiniciar(&jogoGatinho);
-                tela = JOGO;
+            if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER) ||
+                IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+            {
+                if (carregarMapa("mapa.txt", &jogoGatinho))
+                {
+                    reiniciar(&jogoGatinho);
+                    tela = JOGO;
+                }
             }
             break;
         case JOGO:
-            movTecla(&jogoGatinho);
+            teclaTrocada(&jogoGatinho);
             fimJogo(&jogoGatinho, &tela);
             if (IsKeyPressed(KEY_Q)) // desistencia
                 tela = DESISTENCIA;
@@ -131,6 +133,9 @@ int main(void)
             // ate aqui é so teste pra ver como aparece na tela
             */
             jogando();
+            if (jogoGatinho.mensagem[0] != '\0'){
+                DrawText(jogoGatinho.mensagem, 20, 400, 20, YELLOW);
+            }
             desenhaAspectos(&jogoGatinho);
             break;
 

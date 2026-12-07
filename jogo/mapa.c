@@ -28,12 +28,12 @@ ex:
   aí se o bloco tem algum item, desenhar no mesmo laço mas depois de desenhar o caminho livre
 */
 
-int carregarMapa(const char *nomeArquivo, Jogo *j)
+int carregarMapa(const char *ArquivoMapa, Jogo *j)
 {
 
   char linha[TAM_BUFFER];
 
-  FILE *arquivo = fopen(nomeArquivo, "r");
+  FILE *arquivo = fopen(ArquivoMapa, "r");
 
   if (arquivo == NULL)
   {

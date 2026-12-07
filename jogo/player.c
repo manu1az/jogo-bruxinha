@@ -1,11 +1,16 @@
 #include <stdio.h>
+#include <string.h>
 #include "raylib.h"
 #include "jogo.h"
+#define PAREDE "Movimento invalido!"
 
 // funções de movimento do personagem
 
 void movimento(Jogo *j, char c)
 {
+  if (strcmp(j->mensagem, PAREDE) == 0)
+    j->mensagem[0] = '\0';
+
   if (movimentoValido(j, c) == 1)
   {
     interacao(j, c);
@@ -40,6 +45,7 @@ int movimentoValido(Jogo *jogo, char c) // valida se nao bateu contra parede
 
   if (jogo->mapa[linhaProx][colunaProx] == '#')
   {
+    strcpy(jogo->mensagem, PAREDE);
     return 0;
   }
 
@@ -84,7 +90,7 @@ void interacao(Jogo *jogo, char c) // valida se nao bateu contra parede
   {
     if (jogo->energia > 0)
       jogo->energia--;
-    jogo->mapa[linhaProx][colunaProx] = '.';
+      jogo->mapa[linhaProx][colunaProx] = '.';
   }
 
   if (jogo->mapa[linhaProx][colunaProx] == 'C')
@@ -95,6 +101,13 @@ void interacao(Jogo *jogo, char c) // valida se nao bateu contra parede
 
   if (jogo->mapa[linhaProx][colunaProx] == 'E')
   {
+    ativaEvento(jogo);
+    jogo->mapa[linhaProx][colunaProx] = '.';
+  }
+
+  if (jogo->mapa[linhaProx][colunaProx] == '#')
+  {
+    
   }
 
   return;

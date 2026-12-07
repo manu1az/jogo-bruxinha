@@ -35,6 +35,7 @@ typedef struct
     int minimoCristais;  /* lido do arquivo */
     int cristais, turnos;
     char mensagem[TAM_MSG]; /* ultima mensagem mostrada na tela */
+    int teclas_invertidas;
 } Jogo;
 
 /* mapa.c */
@@ -87,6 +88,8 @@ void movimento(Jogo *j, char c);
 void movTecla(Jogo *jogo);
 int movimentoValido(Jogo *jogo, char c);
 void interacao(Jogo *j, char c);
+void teclaTrocada(Jogo *jogo);
+void ativaEvento(Jogo *jogo);
 
 //eventos.c
 void fimJogo(Jogo *j, TelaAtual *tela);

@@ -5,7 +5,7 @@
 #define NOME_JOGO "Jogo da Bruxinha"
 #define FRASE "Cade o meu gatinho?"
 #define TECLAS "Pressione W, A, S, D para se mover.\nQ: desistir"
-#define INICIAR "Pressione ENTER para iniciar o jogo"
+#define INICIAR "Pressione ENTER ou clique para iniciar o jogo"
 #define HISTORIA "Ao cairem da vassoura, o gato e a bruxa se separaram. Ajude o gato a reencontrar sua dona.\nColete madeiras para reconstruir a vassoura e colete petiscos para se manter vivo!\n"
 #define OVER "Você perdeu!"
 #define FINAL "Talvez algum dia o gatinho encontre sua dona. Não foi dessa vez."
@@ -14,6 +14,7 @@
 #define TEXT_VIT "Você conseguiu levar o gatinho de volta à bruxinha, sua dona, e coletou madeiras o suficiente para reconstruir a vassoura. Eles poderão voltar para casa juntos agora."
 #define DES "Você desistiu!"
 #define TEXT_DES "Vai mesmo deixar de ajudar o gatinho?"
+
 // funcoes de tela e menus
 
 void menu(void)
@@ -27,7 +28,7 @@ void menu(void)
 
 void jogando()
 {
-  DrawText(TECLAS, 20, 30, 20, WHITE);
+  DrawText(TECLAS, 20, 10, 20, WHITE);
 }
 
 void gameover(void)
@@ -78,4 +79,5 @@ void reiniciar(Jogo *j)
   j->cristais = 0;
   j->turnos = 0;
   j->mensagem[0] = '\0';
+  j->teclas_invertidas = 0;
 }
