@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Rodar Jogo da Bruxinha",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/jogo_gato",
+            "windows": {
+                "program": "${workspaceFolder}/jogo_gato.exe",
+                "miDebuggerPath": "C:/raylib/w64devkit/bin/gdb.exe"
+            },
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "Compilar Jogo da Bruxinha"
+        }
+    ]
+}

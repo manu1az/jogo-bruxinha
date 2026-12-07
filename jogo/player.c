@@ -88,8 +88,9 @@ void interacao(Jogo *jogo, char c) // valida se nao bateu contra parede
 
   if (jogo->mapa[linhaProx][colunaProx] == 'A')
   {
-    if (jogo->energia > 0)
+    if (jogo->energia > 0){
       jogo->energia--;
+    }
       jogo->mapa[linhaProx][colunaProx] = '.';
   }
 

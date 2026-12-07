@@ -3,7 +3,7 @@
 
 #define NOME_JOGO "Jogo da Bruxinha"
 #define LARGURA_TELA 1535
-#define ALTURA_TELA 800
+#define ALTURA_TELA 700
 #define TECLAS "Pressione W, A, S, D para se mover"
 #define INX 200
 #define INY 200
@@ -64,8 +64,9 @@ int main(void)
         case DESISTENCIA:
             if (IsKeyPressed(KEY_R))
                 tela = MENU;
-            break;        
+            break;  
         }
+    
 
         BeginDrawing();
         ClearBackground(DARKPURPLE); // RAYWHITE tambem é bonito
@@ -77,43 +78,7 @@ int main(void)
             break;
 
         case JOGO:
-            /*
-                        for (int i = 0; i < jogoGatinho.linhas; i++)
-                        {
-                            for (int j = 0; j < jogoGatinho.colunas; j++)
-                            {
-
-                                // Calcula a posição (X, Y) na tela baseada no tamanho do bloco
-                                // (Exemplo considerando blocos de 32 pixels multiplicados por uma escala de 2.0f ou 3.0f)
-                                float posX = j * (chao.width * 2.0f);
-                                float posY = i * (chao.height * 2.0f);
-
-                                // Desenha o chão em todas as posições de caminho livre '.'
-                                if (jogoGatinho.mapa[i][j] == '.')
-                                {
-                                    DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE); // ver se é viável depois fazer uma troca com o srand de gerar o chao1 ou o chao2 depedendo se o n for par ou ímpar p n ficar tao repetitivo, ou cpa q deixar o chao diferente p fase diferentes
-                                }
-                                // Desenha a parede se o caractere for '#'
-                                else if (jogoGatinho.mapa[i][j] == '#')
-                                {
-                                    DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                                }
-                                else if (jogoGatinho.mapa[i][j] == 'R')
-                                {
-                                    DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                                    DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                                }
-                                else if (jogoGatinho.mapa[i][j] == 'S')
-                                {
-                                    DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                                }
-                                else if (jogoGatinho.mapa[i][j] == 'C')
-                                {
-                                    DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                                    DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-                                }
-                            }
-                        }*/
+ 
             desenhaMapa(&jogoGatinho, parede, petisco, saida, madeira, chao, bruxinha, armadilha);
             // 2. Desenha o gato na posição correta que veio do mapa (linhaJ e colunaJ)
             // Convertemos a linha/coluna da matriz para pixels na tela:
@@ -121,17 +86,7 @@ int main(void)
                 jogoGatinho.colunaJ * (chao.width * 2.0f),
                 jogoGatinho.linhaJ * (chao.height * 2.0f)};
             DrawTextureEx(gatinhoImg, posicaoGatoTela, 0.0f, 2.0f, WHITE);
-            /*
-            // daqui
-            DrawTextureEx(parede, (Vector2){INX, INY + chao.height * 3}, 0.0f, 3.0f, WHITE);
-            DrawTextureEx(chao, gato.posicao, 0.0f, 3.0f, WHITE);
-            int x = gato.posicao.x + chao.width * 3; // 3  vezes maior por causa do 3.0f da imagem desenhada
-            DrawTextureEx(chao, (Vector2){x, gato.posicao.y}, 0.0f, 3.0f, WHITE);
-            DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE);
-            DrawTextureEx(chao, (Vector2){400, 400}, 0.0f, 3.0f, WHITE);
-            DrawTextureEx(bruxinha, (Vector2){400, 400}, 0.0f, 3.0f, WHITE); // esse 3.0f é a ampliação da imagem; sem ele fica muito pequeno
-            // ate aqui é so teste pra ver como aparece na tela
-            */
+
             jogando();
             if (jogoGatinho.mensagem[0] != '\0'){
                 DrawText(jogoGatinho.mensagem, 20, 400, 20, YELLOW);
