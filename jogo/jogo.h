@@ -54,13 +54,13 @@ void desenhaAspectos(Jogo *j);
 void vitoria();
 void desistencia();
 
-
+/*
 typedef struct
 {
     int petiscos; // recuperacao
     int madeira;  // cristais; oq eu precisa ser coletado p ganhar - nao precisa ser madeirakkkk
 } Itens;          // trocar o nome sla oq pôr
-
+*/
 void painel();
 
 

@@ -134,6 +134,3 @@ void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D said
     }
   }
 }
-
-void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
-int chegouNaSaida(Jogo *j);  // se a posição do gato coincidir com a posição fixada da bruxa em cada nível?
