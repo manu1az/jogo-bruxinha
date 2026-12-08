@@ -6,8 +6,6 @@
 #define MAX_LINHAS 20
 #define MAX_COLUNAS 40
 #define TAM_BUFFER (MAX_COLUNAS + 2)
-// PERGUNTAS
-//  precisa ter uma tela diferente para desistecia vs perdeu
 
 // usar DrawTextureEx pra desenhar (incluindo chao e parede) e colocar a ampliação como 3.0f (aumentar 3x a imagem)
 // se precisar ver o tamanho do mapa e etc, considerar que a largura de cada bloco é chao.width*3 (pq foi ampliada 3x)
@@ -86,7 +84,7 @@ int carregarMapa(const char *ArquivoMapa, Jogo *j)
   return 1;
 }
 
-void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha)
+void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha, Texture2D eventoImg)
 {
   for (int i = 0; i < jogo->linhas; i++)
   {
@@ -111,10 +109,11 @@ void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D said
       else if (jogo->mapa[i][j] == 'R')
       {
         DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-        DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 1.0f, WHITE);
       }
       else if (jogo->mapa[i][j] == 'S')
       {
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
         DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
         DrawTextureEx(bruxinha, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
       }
@@ -126,7 +125,11 @@ void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D said
       else if (jogo->mapa[i][j] == 'A')
       {
         DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-        DrawTextureEx(armadilha, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(armadilha, (Vector2){posX, posY}, 0.0f, 1.0f, WHITE);
+      }
+      else if (jogo->mapa[i][j] == 'E')
+      {
+        DrawTextureEx(eventoImg, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
       }
     }
   }

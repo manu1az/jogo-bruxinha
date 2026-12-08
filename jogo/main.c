@@ -21,12 +21,13 @@ int main(void)
 
     Texture2D gatinhoImg = LoadTexture("gato.png");
     Texture2D bruxinha = LoadTexture("bruxinha.png");
-    Texture2D chao = LoadTexture("chao.png"); // acho que o chao e a parede provavelmente nem vem na main, mas to testando
+    Texture2D chao = LoadTexture("chao.png");
     Texture2D parede = LoadTexture("parede.png");
     Texture2D petisco = LoadTexture("petisco.png");
     Texture2D saida = LoadTexture("saida.png");
     Texture2D madeira = LoadTexture("madeira.png");
-      Texture2D armadilha = LoadTexture("armadilha.png");
+    Texture2D armadilha = LoadTexture("armadilha.png");
+    Texture2D eventoImg = LoadTexture("evento.png");
 
     while (!WindowShouldClose()) // loop principal
     {
@@ -64,12 +65,11 @@ int main(void)
         case DESISTENCIA:
             if (IsKeyPressed(KEY_R))
                 tela = MENU;
-            break;  
+            break;
         }
-    
 
         BeginDrawing();
-        ClearBackground(DARKPURPLE); // RAYWHITE tambem é bonito
+        ClearBackground(VIOLET); // RAYWHITE tambem é bonito // DARKPURPLE
 
         switch (tela)
         {
@@ -78,8 +78,8 @@ int main(void)
             break;
 
         case JOGO:
- 
-            desenhaMapa(&jogoGatinho, parede, petisco, saida, madeira, chao, bruxinha, armadilha);
+
+            desenhaMapa(&jogoGatinho, parede, petisco, saida, madeira, chao, bruxinha, armadilha, eventoImg);
             // 2. Desenha o gato na posição correta que veio do mapa (linhaJ e colunaJ)
             // Convertemos a linha/coluna da matriz para pixels na tela:
             Vector2 posicaoGatoTela = {
@@ -88,7 +88,8 @@ int main(void)
             DrawTextureEx(gatinhoImg, posicaoGatoTela, 0.0f, 2.0f, WHITE);
 
             jogando();
-            if (jogoGatinho.mensagem[0] != '\0'){
+            if (jogoGatinho.mensagem[0] != '\0')
+            {
                 DrawText(jogoGatinho.mensagem, 20, 400, 20, YELLOW);
             }
             desenhaAspectos(&jogoGatinho);
@@ -99,12 +100,12 @@ int main(void)
             break;
 
         case VITORIA:
-                vitoria();
+            vitoria();
             break;
 
         case DESISTENCIA:
             desistencia();
-            break;   
+            break;
         }
         // DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE); // void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);
         EndDrawing();

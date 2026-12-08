@@ -28,7 +28,7 @@ void menu(void)
 
 void jogando()
 {
-  DrawText(TECLAS, 20, 10, 20, WHITE);
+  DrawText(TECLAS, 20, 10, 20, YELLOW);
 }
 
 void gameover(void)
@@ -68,9 +68,9 @@ void painel()
 void desenhaAspectos(Jogo *j)
 {
 
-  DrawText(TextFormat("ENERGIA: %d", j->energia), LARGURA_TELA / 2 - MeasureText("ENERGIA: ", 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE);                          // energia
-  DrawText(TextFormat("MADEIRA:: %d/%d", j->cristais, j->minimoCristais), LARGURA_TELA / 2 - MeasureText("CRISTAIS: ", 20) / 2, ALTURA_TELA / 2 + 130, 20, WHITE); // cristais
-  DrawText(TextFormat("TURNOS: %d", j->turnos), LARGURA_TELA / 2 - MeasureText("TURNOS: ", 20) / 2, ALTURA_TELA / 2 + 160, 20, WHITE);
+  DrawText(TextFormat("ENERGIA: %d", j->energia), LARGURA_TELA / 2 - MeasureText("ENERGIA: ", 40) / 2, ALTURA_TELA / 2 + 100, 40, YELLOW);                          // energia
+  DrawText(TextFormat("MADEIRA: %d/%d", j->cristais, j->minimoCristais), LARGURA_TELA / 2 - MeasureText("MADEIRA: ", 40) / 2, ALTURA_TELA / 2 + 145, 40, YELLOW); // cristais
+  DrawText(TextFormat("TURNOS: %d", j->turnos), LARGURA_TELA / 2 - MeasureText("TURNOS: ", 40) / 2, ALTURA_TELA / 2 + 190, 40, YELLOW);
   return;
 }
 

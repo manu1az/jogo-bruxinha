@@ -33,6 +33,8 @@ typedef struct
 /* mapa.c */
 int carregarMapa(const char *nomeArquivo, Jogo *j); /* 1 = ok, 0 = erro */
 int telaCabe(Jogo *j);                              /* ncurses: 1 se mapa + painel cabem */
+
+/*
 //void desenharJogo(Jogo *j);
 //int movimentoValido(Jogo *j, int comando); ta la ebaixo o q eu usei
 
@@ -40,11 +42,10 @@ int telaCabe(Jogo *j);                              /* ncurses: 1 se mapa + pain
 //void moverJogador(int *linha, int *coluna, int comando); //usei movimento() em vez dessa
 
 /* eventos.c */
-void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
-int chegouNaSaida(Jogo *j);  // se a posição do gato coincidir com a posição fixada da bruxa em cada nível?
-int mostrarFimDeJogo(Jogo *j, int resultado);
 
-// provavelmente vou repetir algo, mas nao consigo seguir o raciocinio ja pronto do sor ent vou criar eu mesma
+//void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
+//int chegouNaSaida(Jogo *j);  // se a posição do gato coincidir com a posição fixada da bruxa em cada nível?
+//int mostrarFimDeJogo(Jogo *j, int resultado);*/
 
 void menu();
 void jogando();
@@ -73,8 +74,7 @@ typedef enum
 } TelaAtual;
 
 
-void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha);
-
+void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha, Texture2D eventoImg);
 
 void movimento(Jogo *j, char c);
 void movTecla(Jogo *jogo);
