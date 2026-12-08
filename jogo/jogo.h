@@ -11,15 +11,7 @@
 #define LARGURA_TELA 1535
 #define ALTURA_TELA 700
 
-/*
-typedef struct {
-    int r;
-    int g;
-    int b;
-} Cor;
 
-Cores[2] =  
-*/
 /* resultado da partida */
 /*
 #define EM_ANDAMENTO 0

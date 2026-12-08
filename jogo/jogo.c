@@ -11,7 +11,7 @@
 #define FINAL "Talvez algum dia o gatinho encontre sua dona. Não foi dessa vez."
 #define VOLTA "Aperte R para voltar ao INICIO"
 #define VIT "Você venceu! Parabéns!"
-#define TEXT_VIT "Você conseguiu levar o gatinho de volta à bruxinha, sua dona, e coletou madeiras o suficiente para reconstruir a vassoura. Eles poderão voltar para casa juntos agora."
+#define TEXT_VIT "Você conseguiu levar o gatinho de volta à bruxinha, sua dona, e coletou madeiras o suficiente para reconstruir a vassoura.\nEles poderão voltar para casa juntos agora."
 #define DES "Você desistiu!"
 #define TEXT_DES "Vai mesmo deixar de ajudar o gatinho?"
 
@@ -42,8 +42,8 @@ void gameover(void)
 // tem q fzr a de vitoria tambem
 void vitoria(void)
 {
-  DrawText(VIT, LARGURA_TELA / 2 - MeasureText(VIT, 50) / 2, ALTURA_TELA / 2, 50, YELLOW);
-  DrawText(TEXT_VIT, LARGURA_TELA / 2 - MeasureText(TEXT_VIT, 20) / 2, ALTURA_TELA / 2 + 70, 20, YELLOW);
+  DrawText(VIT, LARGURA_TELA / 2 - MeasureText(VIT, 50) / 2, ALTURA_TELA / 2 - 50, 50, YELLOW);
+  DrawText(TEXT_VIT, LARGURA_TELA / 2 - MeasureText(TEXT_VIT, 20) / 2, ALTURA_TELA / 2 + 20, 20, YELLOW);
   DrawText(VOLTA, LARGURA_TELA / 2 - MeasureText(VOLTA, 20) / 2, ALTURA_TELA / 2 + 100, 20, WHITE);
   return;
 }
