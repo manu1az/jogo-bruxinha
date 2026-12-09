@@ -32,35 +32,16 @@ typedef struct
 
 /* mapa.c */
 int carregarMapa(const char *nomeArquivo, Jogo *j); /* 1 = ok, 0 = erro */
-int telaCabe(Jogo *j);                              /* ncurses: 1 se mapa + painel cabem */
 
-/*
-//void desenharJogo(Jogo *j);
-//int movimentoValido(Jogo *j, int comando); ta la ebaixo o q eu usei
-
-/* jogador.c */
-//void moverJogador(int *linha, int *coluna, int comando); //usei movimento() em vez dessa
-
-/* eventos.c */
-
-//void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
-//int chegouNaSaida(Jogo *j);  // se a posição do gato coincidir com a posição fixada da bruxa em cada nível?
-//int mostrarFimDeJogo(Jogo *j, int resultado);*/
-
+int tamanhoJogo(Jogo *j, Texture chao);
 void menu();
 void jogando();
-void gameover(void);
-void desenhaAspectos(Jogo *j);
-void vitoria();
-void desistencia();
+void gameover(Jogo *j, Texture chao);
+void desenhaAspectos(Jogo *j, Texture chao);
+void vitoria(Jogo *j, Texture2D chao);
+void desistencia(Jogo *j, Texture2D chao);
 
-/*
-typedef struct
-{
-    int petiscos; // recuperacao
-    int madeira;  // cristais; oq eu precisa ser coletado p ganhar - nao precisa ser madeirakkkk
-} Itens;          // trocar o nome sla oq pôr
-*/
+
 void painel();
 
 

@@ -49,22 +49,29 @@ int main(void)
             fimJogo(&jogoGatinho, &tela);
             if (IsKeyPressed(KEY_Q)) // desistencia
                 tela = DESISTENCIA;
+            if (IsKeyPressed(KEY_L))
+                return 0; // no sentido de fechar o jogo. se apertar L, o jogo fecha
             break;
-            // falta a funcao p ver se chegou ao bloco de algum item
 
         case GAMEOVER:
             if (IsKeyPressed(KEY_R))
                 tela = MENU;
+            if (IsKeyPressed(KEY_L))
+                return 0; // no sentido de fechar o jogo. se apertar L, o jogo fecha
             break;
 
         case VITORIA:
             if (IsKeyPressed(KEY_R))
                 tela = MENU;
+            if (IsKeyPressed(KEY_L))
+                return 0; // no sentido de fechar o jogo. se apertar L, o jogo fecha
             break;
 
         case DESISTENCIA:
             if (IsKeyPressed(KEY_R))
                 tela = MENU;
+            if (IsKeyPressed(KEY_L))
+                return 0; // no sentido de fechar o jogo. se apertar L, o jogo fecha                
             break;
         }
 
@@ -92,19 +99,19 @@ int main(void)
             {
                 DrawText(jogoGatinho.mensagem, 20, 400, 20, YELLOW);
             }
-            desenhaAspectos(&jogoGatinho);
+            desenhaAspectos(&jogoGatinho, chao);
             break;
 
         case GAMEOVER:
-            gameover();
+            gameover(&jogoGatinho, chao);
             break;
 
         case VITORIA:
-            vitoria();
+            vitoria(&jogoGatinho, chao);
             break;
 
         case DESISTENCIA:
-            desistencia();
+            desistencia(&jogoGatinho, chao);
             break;
         }
         // DrawTextureEx(gato.playerImg, gato.posicao, 0.0f, 3.0f, WHITE); // void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);
