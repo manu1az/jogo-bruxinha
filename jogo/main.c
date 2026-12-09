@@ -77,7 +77,7 @@ int main(void)
         }
 
         BeginDrawing();
-        ClearBackground(VIOLET); // RAYWHITE tambem é bonito // DARKPURPLE
+        ClearBackground(PINK); // RAYWHITE tambem é bonito // DARKPURPLE
 
         switch (tela)
         {
