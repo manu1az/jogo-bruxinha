@@ -54,7 +54,7 @@ typedef enum
     DESISTENCIA
 } TelaAtual;
 
-
+int verificarMapa(Jogo *jogo);
 void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha, Texture2D eventoImg);
 float calculaEscalaMapa(Jogo *jogo, Texture2D chao);
 void movimento(Jogo *j, char c);

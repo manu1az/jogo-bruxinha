@@ -38,7 +38,7 @@ int main(void)
             if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER) ||
                 IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
             {
-                if (carregarMapa("mapa2.txt", &jogoGatinho))
+                if (carregarMapa("mapaErro.txt", &jogoGatinho))
                 {
                     reiniciar(&jogoGatinho);
                     tela = JOGO;
@@ -83,6 +83,12 @@ int main(void)
         {
         case MENU:
             menu();
+            if (jogoGatinho.mensagem[0] != '\0')
+            {
+                DrawText(jogoGatinho.mensagem,
+                         LARGURA_TELA / 2 - MeasureText(jogoGatinho.mensagem, 20) / 2,
+                         ALTURA_TELA - 50, 20, RED);
+            }
             break;
 
         case JOGO:

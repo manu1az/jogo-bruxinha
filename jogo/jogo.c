@@ -85,9 +85,9 @@ void desenhaAspectos(Jogo *j, Texture chao)
 {
   //pra se adaptar a mapas diferentes, calcula-se a altura do texto com base na quantidade de linhas do mapa lido
   int alturaY = tamanhoJogo(j, chao); 
-  DrawText(TextFormat("ENERGIA: %d", j->energia), LARGURA_TELA / 2 - MeasureText("ENERGIA: XX", 40) / 2, alturaY + 50, 40, YELLOW);                          // energia
-  DrawText(TextFormat("MADEIRA: %d/%d", j->cristais, j->minimoCristais), LARGURA_TELA / 2 - MeasureText("MADEIRA: X/X", 40) / 2, alturaY + 90, 40, YELLOW); // cristais
-  DrawText(TextFormat("TURNOS: %d", j->turnos), LARGURA_TELA / 2 - MeasureText("TURNOS: XX", 40) / 2, alturaY + 130, 40, YELLOW);
+  DrawText(TextFormat("ENERGIA: %d", j->energia), LARGURA_TELA / 2 - MeasureText("ENERGIA: XX", 40) / 2, alturaY + 35, 40, YELLOW);                          // energia
+  DrawText(TextFormat("MADEIRA: %d/%d", j->cristais, j->minimoCristais), LARGURA_TELA / 2 - MeasureText("MADEIRA: X/X", 40) / 2, alturaY + 75, 40, YELLOW); // cristais
+  DrawText(TextFormat("TURNOS: %d", j->turnos), LARGURA_TELA / 2 - MeasureText("TURNOS: XX", 40) / 2, alturaY + 115, 40, YELLOW);
   return;
 }
 

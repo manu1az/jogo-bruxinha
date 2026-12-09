@@ -82,6 +82,37 @@ int carregarMapa(const char *ArquivoMapa, Jogo *j)
       break;
   }
 
+  if (!verificarMapa(j))
+  {
+    //guarda a mensagem de que tem erro no mapa
+    snprintf(j->mensagem, sizeof(j->mensagem), "Mapa errado. Altere o mapa para jogar");
+    return 0;
+  }
+  return 1;
+}
+
+// com a matriz do mapa ja pronto, verifica se tem algum elemento fora do escopo escolhido e imprime um recado
+int verificarMapa(Jogo *jogo)
+{
+  for (int i = 0; i < jogo->linhas; i++)
+  {
+    for (int j = 0; j < jogo->colunas; j++)
+    {
+      if (jogo->mapa[i][j] != 'P' &&
+          jogo->mapa[i][j] != '.' &&
+          jogo->mapa[i][j] != '#' &&
+          jogo->mapa[i][j] != 'C' &&
+          jogo->mapa[i][j] != 'R' &&
+          jogo->mapa[i][j] != 'A' &&
+          jogo->mapa[i][j] != 'E' && // basta que 1 seja falso para dar erro total
+          jogo->mapa[i][j] != 'S')
+      {
+        printf("Erro: símbolo inválido '%c' na posição (%d, %d) do mapa\n",
+               jogo->mapa[i][j], i + 1, j + 1);
+        return 0;
+      }
+    }
+  }
   return 1;
 }
 
@@ -137,7 +168,8 @@ void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D said
   }
 }
 
-float calculaEscalaMapa(Jogo *jogo, Texture2D chao){
+float calculaEscalaMapa(Jogo *jogo, Texture2D chao)
+{
   if (jogo->colunas <= 0 || jogo->linhas <= 0 || chao.width <= 0 || chao.height <= 0)
     return 1.0f;
 
@@ -145,11 +177,13 @@ float calculaEscalaMapa(Jogo *jogo, Texture2D chao){
   float escalaY = (float)ALTURA_TELA / (jogo->linhas * chao.height);
   float escala;
 
-  if (escalaX < escalaY){
+  if (escalaX < escalaY)
+  {
     escala = escalaX;
-    }
-    else{
-      escala = escalaY;
-    }
+  }
+  else
+  {
+    escala = escalaY;
+  }
   return escala;
 }

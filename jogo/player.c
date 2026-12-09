@@ -43,7 +43,7 @@ int movimentoValido(Jogo *jogo, char c) // valida se nao bateu contra parede
   else if (c == 'D')
     colunaProx++;
 
-  if (jogo->mapa[linhaProx][colunaProx] == '#')
+  if (jogo->mapa[linhaProx][colunaProx] == '#' || linhaProx < 0 || linhaProx > ((jogo->linhas) - 1)|| colunaProx < 0 || colunaProx > jogo->colunas - 1)
   {
     strcpy(jogo->mensagem, PAREDE); //mensagem de movimento invalido
     return 0;
