@@ -38,7 +38,7 @@ int main(void)
             if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER) ||
                 IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
             {
-                if (carregarMapa("mapaErro.txt", &jogoGatinho))
+                if (carregarMapa("mapa2.txt", &jogoGatinho))
                 {
                     reiniciar(&jogoGatinho);
                     tela = JOGO;
