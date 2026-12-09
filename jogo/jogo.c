@@ -41,21 +41,19 @@ void gameover(Jogo *j, Texture chao)
   DrawText(VOLTA, LARGURA_TELA / 2 - MeasureText(VOLTA, 20) / 2, ((ALTURA_TELA / 2) / 2) + 100, 20, WHITE);
 
   int alturaJogo = tamanhoJogo(j, chao);
-  DrawText(TEXT_RESUMO, LARGURA_TELA / 2 - MeasureText(TEXT_RESUMO, 40) / 2, alturaJogo - 20, 40, DARKBLUE);
+  DrawText(TEXT_RESUMO, LARGURA_TELA / 2 - MeasureText(TEXT_RESUMO, 40) / 2, alturaJogo - 20, 40, WHITE);
   desenhaAspectos(j, chao);
 
   return;
 }
 
-// tem q fzr a de vitoria tambem
+
 void vitoria(Jogo *j, Texture2D chao)
 {
   DrawText(VIT, LARGURA_TELA / 2 - MeasureText(VIT, 50) / 2, (ALTURA_TELA / 2) / 2, 50, YELLOW);
   DrawText(TEXT_VIT, LARGURA_TELA / 2 - MeasureText(TEXT_VIT, 20) / 2,  ((ALTURA_TELA / 2) / 2) + 60, 20, YELLOW);
   DrawText(VOLTA, LARGURA_TELA / 2 - MeasureText(VOLTA, 20) / 2, ((ALTURA_TELA / 2) / 2) + 120, 20, WHITE);
 
-  //int alturaJogo = tamanhoJogo(j, chao);
-  //DrawText(TEXT_RESUMO, LARGURA_TELA / 2 - MeasureText(TEXT_RESUMO, 40) / 2, alturaJogo - 20, 40, DARKBLUE);
   //mostra como acabou
   desenhaAspectos(j, chao);
   return;
@@ -69,7 +67,7 @@ void desistencia(Jogo *j, Texture2D chao)
   DrawText(VOLTA, LARGURA_TELA / 2 - MeasureText(VOLTA, 20) / 2, ((ALTURA_TELA / 2) / 2) + 80, 20, WHITE);
 
   int alturaJogo = tamanhoJogo(j, chao);
-  DrawText(TEXT_RESUMO, LARGURA_TELA / 2 - MeasureText(TEXT_RESUMO, 40) / 2, alturaJogo - 20, 40, DARKBLUE);
+  DrawText(TEXT_RESUMO, LARGURA_TELA / 2 - MeasureText(TEXT_RESUMO, 40) / 2, alturaJogo - 20, 40, WHITE);
   //mostra como acabou
   desenhaAspectos(j, chao);
 

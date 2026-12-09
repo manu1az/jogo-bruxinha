@@ -9,7 +9,7 @@
 #define TAM_BUFFER (MAX_COLUNAS + 2)
 
 // usar DrawTextureEx pra desenhar (incluindo chao e parede) e colocar a ampliação como 3.0f (aumentar 3x a imagem)
-// se precisar ver o tamanho do mapa e etc, considerar que a largura de cada bloco é chao.width*3 (pq foi ampliada 3x)
+// se precisar ver o tamanho do mapa e etc, considerar que a largura de cada bloco é chao.width
 
 /*
 ex:
@@ -84,7 +84,7 @@ int carregarMapa(const char *ArquivoMapa, Jogo *j)
 
   if (!verificarMapa(j))
   {
-    //guarda a mensagem de que tem erro no mapa
+    // guarda a mensagem de que tem erro no mapa
     snprintf(j->mensagem, sizeof(j->mensagem), "Mapa errado. Altere o mapa para jogar");
     return 0;
   }
@@ -162,6 +162,7 @@ void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D said
       }
       else if (jogo->mapa[i][j] == 'E')
       {
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, escala, WHITE);
         DrawTextureEx(eventoImg, (Vector2){posX, posY}, 0.0f, escala, WHITE);
       }
     }
