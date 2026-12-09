@@ -19,16 +19,51 @@ void fimJogo(Jogo *j, TelaAtual *tela){
 
 
 void teclaTrocada(Jogo *jogo){
-  char direcao = '\0';
+  char direcao = '\0'; //sinaliza que nenhuma tecla de movimento valida foi pressionada
 
-  if(IsKeyPressed(KEY_W)){
-    direcao = jogo->teclas_invertidas ? 'S' : 'W';
-  }else if (IsKeyPressed(KEY_S)){
-    direcao = jogo->teclas_invertidas ? 'W' : 'S';
-  }else if (IsKeyPressed(KEY_A)){
-    direcao = jogo->teclas_invertidas ? 'D' : 'A';
-  }else if (IsKeyPressed(KEY_D)){
-    direcao = jogo->teclas_invertidas ? 'A' : 'D';
+  if (IsKeyPressed(KEY_W))
+  {
+    if (jogo->teclas_invertidas) //se for diferente de 0 recebe 'S' senao recebe 'W'
+    {
+      direcao = 'S';
+    }
+    else
+    {
+      direcao = 'W';
+    }
+  }
+  else if (IsKeyPressed(KEY_S))
+  {
+    if (jogo->teclas_invertidas)
+    {
+      direcao = 'W';
+    }
+    else
+    {
+      direcao = 'S';
+    }
+  }
+  else if (IsKeyPressed(KEY_A))
+  {
+    if (jogo->teclas_invertidas)
+    {
+      direcao = 'D';
+    }
+    else
+    {
+      direcao = 'A';
+    }
+  }
+  else if (IsKeyPressed(KEY_D))
+  {
+    if (jogo->teclas_invertidas)
+    {
+      direcao = 'A';
+    }
+    else
+    {
+      direcao = 'D';
+    }
   }
 
   if (direcao != '\0')

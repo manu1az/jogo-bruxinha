@@ -77,10 +77,8 @@ void desistencia(Jogo *j, Texture2D chao)
 }
 
 int tamanhoJogo(Jogo *j, Texture chao){
-  int alturaY;
-  int linhasMapa = j->linhas;
-  alturaY = linhasMapa * (chao.height * 2.0f);
-  return alturaY;
+  float escala = calculaEscalaMapa(j, chao);
+  return (int)(j->linhas * chao.height * escala);
 }
 
 void desenhaAspectos(Jogo *j, Texture chao)

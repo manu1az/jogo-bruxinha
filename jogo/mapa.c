@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <math.h>
 #include "raylib.h"
 #include "jogo.h"
 
@@ -86,51 +87,69 @@ int carregarMapa(const char *ArquivoMapa, Jogo *j)
 
 void desenhaMapa(Jogo *jogo, Texture2D parede, Texture2D petisco, Texture2D saida, Texture2D madeira, Texture2D chao, Texture2D bruxinha, Texture2D armadilha, Texture2D eventoImg)
 {
+  float escala = calculaEscalaMapa(jogo, chao);
+
   for (int i = 0; i < jogo->linhas; i++)
   {
     for (int j = 0; j < jogo->colunas; j++)
     {
 
       // Calcula a posição (X, Y) na tela baseada no tamanho do bloco
-      // (Exemplo considerando blocos de 32 pixels multiplicados por uma escala de 2.0f ou 3.0f)
-      float posX = j * (chao.width * 2.0f);
-      float posY = i * (chao.height * 2.0f);
+      float posX = j * (chao.width * escala);
+      float posY = i * (chao.height * escala);
 
       // Desenha o chão em todas as posições de caminho livre '.'
       if (jogo->mapa[i][j] == '.')
       {
-        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE); // ver se é viável depois fazer uma troca com o srand de gerar o chao1 ou o chao2 depedendo se o n for par ou ímpar p n ficar tao repetitivo, ou cpa q deixar o chao diferente p fase diferentes
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, escala, WHITE);
       }
       // Desenha a parede se o caractere for '#'
       else if (jogo->mapa[i][j] == '#')
       {
-        DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(parede, (Vector2){posX, posY}, 0.0f, escala, WHITE);
       }
       else if (jogo->mapa[i][j] == 'R')
       {
-        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-        DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, 1.0f, WHITE);
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, escala, WHITE);
+        DrawTextureEx(petisco, (Vector2){posX, posY}, 0.0f, escala / 2.0f, WHITE);
       }
       else if (jogo->mapa[i][j] == 'S')
       {
-        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-        DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-        DrawTextureEx(bruxinha, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, escala, WHITE);
+        DrawTextureEx(saida, (Vector2){posX, posY}, 0.0f, escala, WHITE);
+        DrawTextureEx(bruxinha, (Vector2){posX, posY}, 0.0f, escala, WHITE);
       }
       else if (jogo->mapa[i][j] == 'C')
       {
-        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-        DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, escala, WHITE);
+        DrawTextureEx(madeira, (Vector2){posX, posY}, 0.0f, escala, WHITE);
       }
       else if (jogo->mapa[i][j] == 'A')
       {
-        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
-        DrawTextureEx(armadilha, (Vector2){posX, posY}, 0.0f, 1.0f, WHITE);
+        DrawTextureEx(chao, (Vector2){posX, posY}, 0.0f, escala, WHITE);
+        DrawTextureEx(armadilha, (Vector2){posX, posY}, 0.0f, escala / 2.0f, WHITE);
       }
       else if (jogo->mapa[i][j] == 'E')
       {
-        DrawTextureEx(eventoImg, (Vector2){posX, posY}, 0.0f, 2.0f, WHITE);
+        DrawTextureEx(eventoImg, (Vector2){posX, posY}, 0.0f, escala, WHITE);
       }
     }
   }
+}
+
+float calculaEscalaMapa(Jogo *jogo, Texture2D chao){
+  if (jogo->colunas <= 0 || jogo->linhas <= 0 || chao.width <= 0 || chao.height <= 0)
+    return 1.0f;
+
+  float escalaX = (float)LARGURA_TELA / (jogo->colunas * chao.width);
+  float escalaY = (float)ALTURA_TELA / (jogo->linhas * chao.height);
+  float escala;
+
+  if (escalaX < escalaY){
+    escala = escalaX;
+    }
+    else{
+      escala = escalaY;
+    }
+  return escala;
 }

@@ -8,8 +8,8 @@
 
 void movimento(Jogo *j, char c)
 {
-  if (strcmp(j->mensagem, PAREDE) == 0)
-    j->mensagem[0] = '\0';
+  if (strcmp(j->mensagem, PAREDE) == 0) //verifica se a mensagem atual é "movimento invalido"
+    j->mensagem[0] = '\0'; //some a mensagem assim que o jogador tenta outro movimento
 
   if (movimentoValido(j, c) == 1)
   {
@@ -45,7 +45,7 @@ int movimentoValido(Jogo *jogo, char c) // valida se nao bateu contra parede
 
   if (jogo->mapa[linhaProx][colunaProx] == '#')
   {
-    strcpy(jogo->mensagem, PAREDE);
+    strcpy(jogo->mensagem, PAREDE); //mensagem de movimento invalido
     return 0;
   }
 

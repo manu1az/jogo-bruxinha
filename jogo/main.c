@@ -11,6 +11,7 @@
 int main(void)
 {
 
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(LARGURA_TELA, ALTURA_TELA, NOME_JOGO);
 
     Jogo jogoGatinho = {0};
@@ -37,7 +38,7 @@ int main(void)
             if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER) ||
                 IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
             {
-                if (carregarMapa("mapa.txt", &jogoGatinho))
+                if (carregarMapa("mapa2.txt", &jogoGatinho))
                 {
                     reiniciar(&jogoGatinho);
                     tela = JOGO;
@@ -89,10 +90,11 @@ int main(void)
             desenhaMapa(&jogoGatinho, parede, petisco, saida, madeira, chao, bruxinha, armadilha, eventoImg);
             // 2. Desenha o gato na posição correta que veio do mapa (linhaJ e colunaJ)
             // Convertemos a linha/coluna da matriz para pixels na tela:
+            float escalaMapa = calculaEscalaMapa(&jogoGatinho, chao);
             Vector2 posicaoGatoTela = {
-                jogoGatinho.colunaJ * (chao.width * 2.0f),
-                jogoGatinho.linhaJ * (chao.height * 2.0f)};
-            DrawTextureEx(gatinhoImg, posicaoGatoTela, 0.0f, 2.0f, WHITE);
+                jogoGatinho.colunaJ * (chao.width * escalaMapa),
+                jogoGatinho.linhaJ * (chao.height * escalaMapa)};
+            DrawTextureEx(gatinhoImg, posicaoGatoTela, 0.0f, escalaMapa, WHITE);
 
             jogando();
             if (jogoGatinho.mensagem[0] != '\0')
