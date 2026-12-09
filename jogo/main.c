@@ -83,10 +83,10 @@ int main(void)
         {
         case MENU:
             menu();
-            if (jogoGatinho.mensagem[0] != '\0')
+            if (jogoGatinho.erroMapa[0] != '\0')
             {
-                DrawText(jogoGatinho.mensagem,
-                         LARGURA_TELA / 2 - MeasureText(jogoGatinho.mensagem, 20) / 2,
+                DrawText(jogoGatinho.erroMapa,
+                         LARGURA_TELA / 2 - MeasureText(jogoGatinho.erroMapa, 20) / 2,
                          ALTURA_TELA - 50, 20, RED);
             }
             break;
@@ -105,7 +105,8 @@ int main(void)
             jogando();
             if (jogoGatinho.mensagem[0] != '\0')
             {
-                DrawText(jogoGatinho.mensagem, 20, 400, 20, YELLOW);
+                int yMensagem = tamanhoJogo(&jogoGatinho, chao) + 5;
+                DrawText(jogoGatinho.mensagem, 20, yMensagem, 20, RED);
             }
             desenhaAspectos(&jogoGatinho, chao);
             break;

@@ -31,12 +31,14 @@ int carregarMapa(const char *ArquivoMapa, Jogo *j)
 {
 
   char linha[TAM_BUFFER];
+  j->erroMapa[0] = '\0';
 
   FILE *arquivo = fopen(ArquivoMapa, "r");
 
   if (arquivo == NULL)
   {
     printf("Erro: não foi possível abrir o arquivo\n");
+    snprintf(j->erroMapa, sizeof(j->erroMapa), "Nao foi possivel abrir o mapa");
     return 0; // erro para abrir o arquivo
   }
 
@@ -56,6 +58,7 @@ int carregarMapa(const char *ArquivoMapa, Jogo *j)
     else
     {
       printf("Erro ao ler a linha %d do mapa", i);
+      snprintf(j->erroMapa, sizeof(j->erroMapa), "Erro ao ler o mapa");
       fclose(arquivo);
       return 0;
     }
@@ -85,7 +88,7 @@ int carregarMapa(const char *ArquivoMapa, Jogo *j)
   if (!verificarMapa(j))
   {
     // guarda a mensagem de que tem erro no mapa
-    snprintf(j->mensagem, sizeof(j->mensagem), "Mapa errado. Altere o mapa para jogar");
+    snprintf(j->erroMapa, sizeof(j->erroMapa), "Mapa errado. Altere o mapa para jogar");
     return 0;
   }
   return 1;

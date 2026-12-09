@@ -27,6 +27,7 @@ typedef struct
     int minimoCristais;  /* lido do arquivo */
     int cristais, turnos;
     char mensagem[TAM_MSG]; /* ultima mensagem mostrada na tela */
+    char erroMapa[TAM_MSG];
     int teclas_invertidas;
 } Jogo;
 
