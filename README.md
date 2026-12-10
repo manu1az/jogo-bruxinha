@@ -47,3 +47,13 @@ Testes (casos em ordem do enunciado, com exceção do exclusivo para ncurses):
 - telas com opção de jogar novamente (r/R) (volta ao menu inicial) ou fechar o jogo (l/L de leave);
 
 
+Divisão de responsabilidades: Não houve separação definida. Manuela Lazzari fez as artes. Funções foram feitas e detalhadas por ambas partes da dupla. Funções e implementações do evento especial da dupla feitas totalmente pela Júlia, funções de telas feitas totalmente pela Manuela.
+
+
+Caminho de vitória versão mapa.txt:
+2x para direita, 1x para baixo, 3x para direita, 1x para cima, 9x para direita, 2x para baixo, 1x para direita, 1x para baixo, 4x para direita, 1x para cima, 2x para direita, 1x para baixo. Deve encerrar com 6 de energia, e 28 de turnos.
+
+Caminho de vitória versão mapa2.txt: 
+4x para a direita, 2x para baixo, 6x para direita, 2x para baixo, 2x para direita, 2x para cima, 4x para direita, 2x para baixo, 1x para esquerda, 2x para baixo, 5x para a direita, 2 vezes para cima. Deve encerrar com 4 de energia e 34 de turnos.
+
+
