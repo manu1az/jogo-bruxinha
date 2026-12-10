@@ -11,6 +11,7 @@ Você deve coletar o mínimo de madeiras para poder concluir o jogo vitorioso. A
 Interace: Raylib
 comando de compilação windows:
 gcc main.c player.c mapa.c jogo.c eventos.c -o jogo_gato.exe -std=c11 -Wall -Wextra -I C:/raylib/raylib/src -L C:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
+
 .\jogo_gato.exe
 
 Teclas: W, A, S, D ou w, a, s, d
