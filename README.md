@@ -25,10 +25,10 @@ Teclas: W, A, S, D ou w, a, s, d
 "mapaErro.txt" é mapa exemplar de um com erro, para teste
 
 
-tela com tamanho mínimo pode ser usado com o mapa.txt, mapa2.txt requer tamanho de tela maior.
+- tela com tamanho mínimo pode ser usado com o mapa.txt, mapa2.txt requer tamanho de tela maior.
 para mapa.txt:
-Largura: 1500
-Altura: 550
+- Largura: 1500
+- Altura: 550
 
 Testes (casos em ordem do enunciado, com exceção do exclusivo para ncurses):
 - mapa aparece após dar clique ou ENTER no menu;
