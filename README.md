@@ -35,7 +35,6 @@ Testes (casos em ordem do enunciado, com exceção do exclusivo para ncurses):
 - se colocar como mapa um arquivo que não existe, mostra a mensagem de erro na tela do menu;
 - mostra a mensagem de erro na tela do menu;
 - mensagem de aviso de movimento inválido ao bater contra a parede;
-- mensagem de aviso de movimento inválido ao bater contra a parede;
 - aumenta a quantidade de madeira (cristal adptado para o jogo), vira chão vazio depois;
 - aumenta energia, imagem do petisco some e vira chão vazio;
 - armadilha é a cobra, e diminui em 1 a energia do jogador;
