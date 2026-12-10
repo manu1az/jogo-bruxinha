@@ -14,20 +14,16 @@ gcc main.c player.c mapa.c jogo.c eventos.c -o jogo_gato.exe -std=c11 -Wall -Wex
 .\jogo_gato.exe
 
 Teclas: W, A, S, D ou w, a, s, d
-L: fecha
-Q: desiste
-R: voltar ao menu
+- L: fecha
+- Q: desiste
+- R: voltar ao menu
 (as teclas podem ser usadas nos momentos em que seus respectivos textos aparecem no jogo)
-Evento da dupla: inverte das teclas: S sobe, W desce, D vai para a esquerda, A vai para a direita;
-Cobra: diminui a energia em 1
-Petisco: aumenta a energia em 1
-Mapa carregado do arquivo "mapa.txt" ou "mapa2.txt"
+- Evento da dupla 'E': inverte das teclas: S sobe, W desce, D vai para a esquerda, A vai para a direita;
+- Cobra 'A': diminui a energia em 1
+- Petisco 'R': aumenta a energia em 1
+- Mapa carregado do arquivo "mapa.txt" ou "mapa2.txt"
 "mapaErro.txt" é mapa exemplar de um com erro, para teste
 
-resumidamente, efeitos:
-A: -1 de energia
-E: inverte as teclas (W, A, S, D vira, respectivamente, S, D, W, A)
-R: +1 de energia
 
 tela com tamanho mínimo pode ser usado com o mapa.txt, mapa2.txt requer tamanho de tela maior.
 para mapa.txt:
