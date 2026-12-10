@@ -43,9 +43,6 @@ void vitoria(Jogo *j, Texture2D chao);
 void desistencia(Jogo *j, Texture2D chao);
 
 
-void painel();
-
-
 typedef enum
 {
     MENU,

@@ -4,9 +4,6 @@
 #define NOME_JOGO "Jogo da Bruxinha"
 #define LARGURA_TELA 1535
 #define ALTURA_TELA 700
-#define TECLAS "Pressione W, A, S, D para se mover"
-#define INX 200
-#define INY 200
 
 int main(void)
 {
@@ -38,7 +35,7 @@ int main(void)
             if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER) ||
                 IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
             {
-                if (carregarMapa("mapa2.txt", &jogoGatinho))
+                if (carregarMapa("mapa.txt", &jogoGatinho))
                 {
                     reiniciar(&jogoGatinho);
                     tela = JOGO;
