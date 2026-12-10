@@ -4,8 +4,6 @@
 #include "raylib.h"
 #include "jogo.h"
 
-#define MAX_LINHAS 20
-#define MAX_COLUNAS 40
 #define TAM_BUFFER (MAX_COLUNAS + 2)
 
 // usar DrawTextureEx pra desenhar (incluindo chao e parede) e colocar a ampliação como 3.0f (aumentar 3x a imagem)
